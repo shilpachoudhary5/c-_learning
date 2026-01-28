@@ -1,0 +1,23 @@
+#include <iostream>
+#include <thread>
+#include<condition_variable>
+#include<mutex>
+
+using namespace std;
+
+class my_functor
+{
+  public:
+  void operator()(string s)
+  {
+    cout<<s<<endl;
+  }
+};
+int main() 
+{
+   my_functor my_fun;
+   thread t1(my_fun,"shilpa");
+   t1.join();
+    cout << "exit"<<endl;
+    return 0;
+}
